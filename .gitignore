@@ -1,0 +1,6 @@
+# written by the notebooks when they run
+results/
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+.venv/

@@ -1,0 +1,28 @@
+# Statistical characterisation of river-flow time series
+
+Five notebooks that describe daily river flow with STL decomposition, residual analysis and 57 time-series features (35 `tsfeatures` + 22 `catch22`).
+
+**Rivers:** four study rivers (Saugeen in Canada; Gudenå, Storå and Skjern Å in Denmark) and ten more Danish rivers (Køge Å, Kolding Å, Havelse Å, Tuse Å, Rohden Å, Brøns Å, Hover Å, Brede Å, Vejle Å, Villestrup Å). Data sources and licences: `data/README.md`.
+
+| Notebook | What it does |
+|---|---|
+| `1.pipeline` | settings, river list and every function (loading, data checks, STL, features) |
+| `2.data-processing` | quality checks, log transform, saves the cleaned log flow |
+| `3.stl-decomposition` | STL per river, trend-window check, summary table |
+| `4.residual-analysis` | is the STL remainder noise? memory (ACF, AR), monthly spread, GARCH, variance budget |
+| `5.features` | 57 features on the whole record and on 5-year slices; variance components per feature |
+
+Each notebook has a last section that repeats its steps for the ten more Danish rivers.
+
+## Running
+Python 3.12:
+
+```bash
+pip install -r requirements.txt
+cd notebooks
+for nb in 1.pipeline 2.data-processing 3.stl-decomposition 4.residual-analysis 5.features; do
+  jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 $nb.ipynb
+done
+```
+
+Run them in order: each notebook reads what the previous one saved. Tables and figures are written to `results/` (created on the first run, not stored in the repository). Notebook 5 takes about 15 minutes.
