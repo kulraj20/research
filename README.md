@@ -2,7 +2,7 @@
 
 Five notebooks that describe daily river flow with STL decomposition, residual analysis and 57 time-series features (35 `tsfeatures` + 22 `catch22`).
 
-**Rivers:** four study rivers (Saugeen in Canada; Gudenå, Storå and Skjern Å in Denmark) and ten more Danish rivers (Køge Å, Kolding Å, Havelse Å, Tuse Å, Rohden Å, Brøns Å, Hover Å, Brede Å, Vejle Å, Villestrup Å). Data sources and licences: `data/README.md`.
+**Rivers:** four study rivers (Saugeen in Canada; Gudenå, Storå and Skjern Å in Denmark) and fourteen more rivers: ten Danish (Køge Å, Kolding Å, Havelse Å, Tuse Å, Rohden Å, Brøns Å, Hover Å, Brede Å, Vejle Å, Villestrup Å) and four from the USA of other river types (Flathead: snowmelt; Nehalem: winter rain; Blanco: semi-arid flash floods; Gila: dry, snowmelt and monsoon). Data sources and licences: `data/README.md`.
 
 | Notebook | What it does |
 |---|---|
@@ -12,7 +12,7 @@ Five notebooks that describe daily river flow with STL decomposition, residual a
 | `4.residual-analysis` | is the STL remainder noise? memory (ACF, AR), monthly spread, GARCH, variance budget |
 | `5.features` | 57 features on the whole record and on 5-year slices; variance components per feature |
 
-Each notebook has a last section that repeats its steps for the ten more Danish rivers.
+Each notebook has a last section that repeats its steps for the fourteen more rivers.
 
 ## Running
 Python 3.12:
